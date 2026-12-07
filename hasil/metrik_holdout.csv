@@ -1,0 +1,4 @@
+Kelas,TP,FP,TN,FN,Akurasi,Presisi,Recall,Spesifisitas,F1
+light,6,0,13,0,1.0,1.0,1.0,1.0,1.0
+medium,6,0,13,0,1.0,1.0,1.0,1.0,1.0
+dark,7,0,12,0,1.0,1.0,1.0,1.0,1.0

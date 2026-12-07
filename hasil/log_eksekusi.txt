@@ -1,0 +1,155 @@
+
+======================================================================
+BAGIAN 1. EKSTRAKSI FITUR
+======================================================================
+Memakai CSV yang sudah ada: /home/claude/projek_ekstrasi/dataset_fitur_kopi_masking.csv (93 foto). Jalankan dengan --ulang untuk mengekstrak ulang dari foto.
+
+======================================================================
+BAGIAN 2. RINGKASAN DATA
+======================================================================
+Jumlah foto per kelas: {'light': 30, 'medium': 31, 'dark': 32}
+
+Rata-rata per kelas:
+             R      G      B      H  H_sirkular       S       V  Fraksi_Biji
+Label                                                                       
+light   115.09  81.07  61.74  10.78       10.57  122.59  115.09         0.24
+medium   95.57  82.09  74.28  16.48       11.18   63.36   95.68         0.23
+dark     66.09  60.85  57.52  25.23       12.19   45.55   66.41         0.28
+
+Simpangan baku per kelas:
+            R      G      B     H  H_sirkular      S      V  Fraksi_Biji
+Label                                                                   
+light   14.37  11.18   8.92  0.77        0.70  11.89  14.37         0.09
+medium  12.05  11.23  10.35  2.86        1.30  11.04  12.03         0.10
+dark     7.76   8.00   8.21  7.42        2.96  13.70   7.82         0.10
+
+======================================================================
+BAGIAN 3. HOLD-OUT 80:20 (DATA LATIH DAN DATA UJI)
+======================================================================
+Data latih: 74 foto | {'light': 24, 'medium': 25, 'dark': 25}
+Data uji  : 19 foto | {'light': 6, 'medium': 6, 'dark': 7}
+
+Akurasi CV 5-fold pada data latih untuk tiap k:
+  k =  1 ->  96.0%   <-- dipilih
+  k =  3 ->  94.7%
+  k =  5 ->  90.7%
+  k =  7 ->  93.3%
+  k =  9 ->  91.9%
+  k = 11 ->  93.3%
+  k = 13 ->  93.3%
+  k = 15 ->  91.9%
+
+--- Hasil pada data uji (k = 1) ---
+Akurasi: 100.0%  (19 benar dari 19 foto)
+
+              precision    recall  f1-score   support
+
+       light      1.000     1.000     1.000         6
+      medium      1.000     1.000     1.000         6
+        dark      1.000     1.000     1.000         7
+
+    accuracy                          1.000        19
+   macro avg      1.000     1.000     1.000        19
+weighted avg      1.000     1.000     1.000        19
+
+Confusion matrix hold-out (baris = kelas asli, kolom = prediksi):
+        light  medium  dark
+light       6       0     0
+medium      0       6     0
+dark        0       0     7
+
+--- holdout (data uji, 19 foto) ---
+TP, FP, TN, FN per kelas (satu-lawan-semua):
+        TP  FP  TN  FN
+Kelas                 
+light    6   0  13   0
+medium   6   0  13   0
+dark     7   0  12   0
+
+Lima metrik per kelas:
+        Akurasi  Presisi  Recall  Spesifisitas   F1
+Kelas                                              
+light       1.0      1.0     1.0           1.0  1.0
+medium      1.0      1.0     1.0           1.0  1.0
+dark        1.0      1.0     1.0           1.0  1.0
+
+Rata-rata makro: {'Akurasi': 1.0, 'Presisi': 1.0, 'Recall': 1.0, 'Spesifisitas': 1.0, 'F1': 1.0}
+Akurasi keseluruhan (jumlah diagonal / total): 1.000
+
+======================================================================
+BAGIAN 4. CROSS VALIDATION BERULANG (5-fold x 10 ulangan)
+======================================================================
+Pemilihan k dilakukan di dalam setiap lipatan latih (nested), jadi lipatan uji
+tidak ikut menentukan hyperparameter.
+
+Akurasi rata-rata: 96.0% (simpangan baku 3.6)
+Nilai k yang terpilih (jumlah lipatan): {1: 22, 3: 21, 5: 7}
+
+Laporan klasifikasi gabungan semua prediksi CV:
+              precision    recall  f1-score   support
+
+       light      0.997     0.963     0.980       300
+      medium      0.920     0.965     0.942       310
+        dark      0.968     0.953     0.961       320
+
+    accuracy                          0.960       930
+   macro avg      0.962     0.960     0.961       930
+weighted avg      0.961     0.960     0.960       930
+
+Confusion matrix CV (jumlah dari 10 ulangan):
+        light  medium  dark
+light     289      11     0
+medium      1     299    10
+dark        0      15   305
+
+--- cv (cross validation berulang, gabungan semua prediksi) ---
+TP, FP, TN, FN per kelas (satu-lawan-semua):
+         TP  FP   TN  FN
+Kelas                   
+light   289   1  629  11
+medium  299  26  594  11
+dark    305  10  600  15
+
+Lima metrik per kelas:
+        Akurasi  Presisi  Recall  Spesifisitas     F1
+Kelas                                                
+light     0.987    0.997   0.963         0.998  0.980
+medium    0.960    0.920   0.965         0.958  0.942
+dark      0.973    0.968   0.953         0.984  0.961
+
+Rata-rata makro: {'Akurasi': 0.973, 'Presisi': 0.962, 'Recall': 0.96, 'Spesifisitas': 0.98, 'F1': 0.961}
+Akurasi keseluruhan (jumlah diagonal / total): 0.960
+
+Foto yang pernah salah: 7 dari 93 (selalu salah: 3)
+                Nama_File  Label      R      S      V  Laju_Salah
+  IMG_20261017_153447.jpg  light 119.07  74.43 119.08         1.0
+  IMG_20261017_155931.jpg   dark  80.79  35.59  81.25         1.0
+  IMG_20261017_154648.jpg medium  65.73  95.39  65.75         1.0
+  IMG_20261017_155832.jpg   dark  76.14  41.74  76.63         0.3
+  IMG_20261017_155647.jpg   dark  88.99  29.13  89.50         0.2
+  IMG_20261017_154550.jpg medium 132.02  75.41 132.02         0.1
+MVIMG_20261017_152522.jpg  light 157.92 116.79 157.92         0.1
+
+======================================================================
+BAGIAN 5. PERBANDINGAN SET FITUR
+======================================================================
+  S dan V                    akurasi  96.9% (simpangan baku 3.3)
+  HSV (H sirkular, S, V)     akurasi  96.7% (simpangan baku 3.4)
+  Tanpa H (R, G, B, S, V)    akurasi  96.3% (simpangan baku 4.3)
+  6 fitur (H biasa)          akurasi  96.2% (simpangan baku 5.0)
+  6 fitur (H sirkular)       akurasi  96.0% (simpangan baku 3.6)
+  RGB saja                   akurasi  94.6% (simpangan baku 4.9)
+
+======================================================================
+BAGIAN 6. GAMBAR
+======================================================================
+Disimpan: hasil/gambar_sebaran_SV.png
+Disimpan: hasil/gambar_akurasi_k.png
+Disimpan: hasil/gambar_akurasi_fitur.png
+Disimpan: hasil/gambar_confusion_matrix_cv.png
+Disimpan: hasil/gambar_confusion_matrix_holdout.png
+
+======================================================================
+SELESAI
+======================================================================
+Log lengkap tersimpan di: hasil/log_eksekusi.txt
